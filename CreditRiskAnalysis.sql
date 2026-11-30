@@ -1,0 +1,45 @@
+CREATE DATABASE CreditRiskAnalysis;
+USE CreditRiskAnalysis;
+SELECT
+    name 
+FROM sys.tables;
+
+CREATE TABLE credit_card_customers 
+(
+    ID INT PRIMARY KEY,
+    LIMIT_BAL DECIMAL(12,2),
+    SEX TINYINT,
+    EDUCATION TINYINT,
+    MARRIAGE TINYINT,
+    AGE TINYINT,
+
+    PAY_0 SMALLINT,
+    PAY_2 SMALLINT,
+    PAY_3 SMALLINT,
+    PAY_4 SMALLINT,
+    PAY_5 SMALLINT,
+    PAY_6 SMALLINT,
+
+    BILL_AMT1 DECIMAL(12,2),
+    BILL_AMT2 DECIMAL(12,2),
+    BILL_AMT3 DECIMAL(12,2),
+    BILL_AMT4 DECIMAL(12,2),
+    BILL_AMT5 DECIMAL(12,2),
+    BILL_AMT6 DECIMAL(12,2),
+
+    PAY_AMT1 DECIMAL(12,2),
+    PAY_AMT2 DECIMAL(12,2),
+    PAY_AMT3 DECIMAL(12,2),
+    PAY_AMT4 DECIMAL(12,2),
+    PAY_AMT5 DECIMAL(12,2),
+    PAY_AMT6 DECIMAL(12,2),
+
+    DEFAULT_NEXT_MONTH BIT
+);
+
+SELECT COUNT(*) FROM credit_card_customers;
+
+SELECT TOP 5* FROM credit_card_customers;
+
+EXEC sp_rename 'credit_card_customers.PAY_1', 'PAY_0', 'COLUMN';
+
